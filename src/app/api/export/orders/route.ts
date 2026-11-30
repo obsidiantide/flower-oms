@@ -2,6 +2,7 @@ import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { NextResponse } from "next/server";
+import { toCsv } from "@/lib/csv";
 
 export async function GET(request: Request) {
   const session = await getServerSession(authOptions);
@@ -40,24 +41,22 @@ export async function GET(request: Request) {
   });
 
   if (format === "csv") {
-    const csv = [
-      "ID,Müştəri,Telefon,Tarix,Vaxt,Tip,Ünvan,Məbləğ,Status,Yaradan,Florist",
-      ...orders.map((o) =>
-        [
-          o.id,
-          o.customerFullName,
-          o.customerPhone,
-          o.deliveryDate.toISOString().slice(0, 10),
-          o.deliveryTime,
-          o.orderType,
-          o.deliveryAddress || "",
-          o.amount.toString(),
-          o.status,
-          o.createdBy.displayName,
-          o.assignedTo?.displayName || "",
-        ].join(",")
-      ),
-    ].join("\n");
+    const csv = toCsv(
+      ["ID", "Müştəri", "Telefon", "Tarix", "Vaxt", "Tip", "Ünvan", "Məbləğ", "Status", "Yaradan", "Florist"],
+      orders.map((o) => [
+        o.id,
+        o.customerFullName,
+        o.customerPhone,
+        o.deliveryDate.toISOString().slice(0, 10),
+        o.deliveryTime,
+        o.orderType,
+        o.deliveryAddress || "",
+        o.amount.toString(),
+        o.status,
+        o.createdBy.displayName,
+        o.assignedTo?.displayName || "",
+      ])
+    );
 
     return new Response(csv, {
       headers: {
