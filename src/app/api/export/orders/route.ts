@@ -3,6 +3,7 @@ import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { NextResponse } from "next/server";
 import { toCsv } from "@/lib/csv";
+import { buildDeliveryDateFilter } from "@/lib/dateRange";
 
 export async function GET(request: Request) {
   const session = await getServerSession(authOptions);
@@ -21,14 +22,8 @@ export async function GET(request: Request) {
   const startDate = searchParams.get("startDate");
   const endDate = searchParams.get("endDate");
 
-  const where: any = {};
-
-  if (startDate && endDate) {
-    where.deliveryDate = {
-      gte: new Date(startDate),
-      lte: new Date(endDate),
-    };
-  }
+  const deliveryDate = buildDeliveryDateFilter(startDate, endDate);
+  const where = deliveryDate ? { deliveryDate } : {};
 
   const orders = await prisma.order.findMany({
     where,
