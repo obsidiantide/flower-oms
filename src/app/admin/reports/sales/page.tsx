@@ -68,6 +68,12 @@ export default async function SalesReport({
             <Input type="date" name="end" defaultValue={end.toISOString().slice(0, 10)} />
           </div>
           <Button type="submit" variant="accent" size="sm">Göstər</Button>
+          <a
+            href={`/api/export/orders?format=csv&startDate=${start.toISOString().slice(0, 10)}&endDate=${end.toISOString().slice(0, 10)}`}
+            className="text-sm text-space-text-secondary underline hover:text-space-text-primary pb-2"
+          >
+            CSV yüklə
+          </a>
         </form>
 
         <div className="grid sm:grid-cols-3 gap-4 mb-6">

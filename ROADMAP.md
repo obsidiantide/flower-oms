@@ -5,7 +5,7 @@ Backlog grouped by domain. Mark items `- [x]` when done.
 ## A. Core features
 - [ ] Order search and status filters on the orders list
 - [x] Low-stock warning badge on the flowers page
-- [ ] Sales export by date range (API supports `startDate`/`endDate`; UI picker pending)
+- [x] Sales export by date range (CSV link on the sales report uses the selected range)
 - [x] Escape CSV cells in the orders export (`src/lib/csv.ts`)
 
 ## B. Test coverage
