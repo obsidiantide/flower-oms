@@ -47,3 +47,9 @@ export function statusVariant(status: string): BadgeVariant {
       return "neutral";
   }
 }
+
+/** Formats a monetary amount (number, numeric string or Prisma Decimal) as "12.50 ₼". */
+export function formatAmount(value: unknown): string {
+  const n = Number(value);
+  return `${(Number.isFinite(n) ? n : 0).toFixed(2)} ₼`;
+}

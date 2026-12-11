@@ -1,5 +1,6 @@
 "use client";
 
+import { formatAmount } from "@/lib/orderDisplay";
 import React, { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import Input from "@/app/ui/Input";
@@ -216,7 +217,7 @@ export default function PrepOrder({
             </div>
           )}
           <div className="text-xl font-bold text-purple-700 mb-4">
-            💰 {Number(order.amount).toFixed(2)} ₼
+            💰 {formatAmount(order.amount)}
           </div>
           <Button onClick={() => setShowPaymentModal(true)} variant="primary" className="text-base px-5 py-2">
             💳 Ödəniş idarə et
@@ -338,7 +339,7 @@ export default function PrepOrder({
               
               <div className="mb-6">
                 <div className="text-3xl font-bold text-purple-700 mb-4">
-                  Məbləğ: {Number(order.amount).toFixed(2)} ₼
+                  Məbləğ: {formatAmount(order.amount)}
                 </div>
               </div>
 

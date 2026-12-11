@@ -1,3 +1,4 @@
+import { formatAmount } from "@/lib/orderDisplay";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { redirect, notFound } from "next/navigation";
@@ -139,7 +140,7 @@ export default async function CustomerProfilePage({ params }: Props) {
                 </div>
                 <div className="rounded-lg bg-space-surface-light p-3">
                   <div className="text-2xl font-bold text-warning">
-                    {totalSpent.toFixed(2)} ₼
+                    {formatAmount(totalSpent)}
                   </div>
                   <div className="text-xs text-space-text-secondary mt-1">
                     Xərclənib
@@ -220,7 +221,7 @@ export default async function CustomerProfilePage({ params }: Props) {
                         {order.deliveryTime}
                       </td>
                       <td className="px-4 py-3 text-sm font-medium text-space-text-primary">
-                        {Number(order.amount).toFixed(2)} ₼
+                        {formatAmount(order.amount)}
                       </td>
                       <td className="px-4 py-3">
                         <Badge

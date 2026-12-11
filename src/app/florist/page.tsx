@@ -1,5 +1,6 @@
 "use client";
 
+import { formatAmount } from "@/lib/orderDisplay";
 import { useState, useEffect } from "react";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
@@ -113,7 +114,7 @@ export default function FloristDashboard() {
                         {/* Строка 3: Цена и Имя флориста */}
                         <div className="py-2 pr-3 border-r-2 border-gray-400">
                           <div className="text-lg font-bold text-purple-700">
-                            💰 {Number(o.amount).toFixed(2)} ₼
+                            💰 {formatAmount(o.amount)}
                           </div>
                         </div>
                         <div className="py-2 pl-3">
