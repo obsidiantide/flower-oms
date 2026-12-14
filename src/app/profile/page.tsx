@@ -1,4 +1,5 @@
 import { getServerSession } from "next-auth";
+import { formatDate } from "@/lib/formatDate";
 import { authOptions } from "@/lib/auth";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
@@ -74,7 +75,7 @@ export default async function ProfilePage() {
               <div className="flex justify-between">
                 <span className="text-sm text-space-text-secondary">Qeydiyyat tarixi:</span>
                 <span className="text-sm font-medium text-space-text-primary">
-                  {user.createdAt.toLocaleDateString("az-AZ")}
+                  {formatDate(user.createdAt)}
                 </span>
               </div>
             </div>

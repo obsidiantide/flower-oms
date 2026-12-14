@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { formatDate } from "@/lib/formatDate";
 import Badge from "@/app/ui/Badge";
 import UserEditModal from "./UserEditModal";
 
@@ -133,7 +134,7 @@ export default function UsersList({ users: initialUsers }: UsersListProps) {
                   )}
                 </td>
                 <td className="px-4 py-3 whitespace-nowrap text-sm text-space-text-secondary">
-                  {new Date(user.createdAt).toLocaleDateString("az-AZ")}
+                  {formatDate(user.createdAt)}
                 </td>
                 <td className="px-4 py-3 whitespace-nowrap text-right text-sm">
                   <button

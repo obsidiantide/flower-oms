@@ -1,4 +1,5 @@
 import { formatAmount } from "@/lib/orderDisplay";
+import { formatDate } from "@/lib/formatDate";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { redirect, notFound } from "next/navigation";
@@ -74,7 +75,7 @@ export default async function CustomerProfilePage({ params }: Props) {
                 </Badge>
                 {customer.birthday && (
                   <span className="text-sm text-space-text-secondary">
-                    🎂 {new Date(customer.birthday).toLocaleDateString("az-AZ")}
+                    🎂 {formatDate(customer.birthday)}
                   </span>
                 )}
               </div>
@@ -214,10 +215,10 @@ export default async function CustomerProfilePage({ params }: Props) {
                         #{order.id.slice(0, 8)}
                       </td>
                       <td className="px-4 py-3 text-sm text-space-text-primary">
-                        {new Date(order.createdAt).toLocaleDateString("az-AZ")}
+                        {formatDate(order.createdAt)}
                       </td>
                       <td className="px-4 py-3 text-sm text-space-text-primary">
-                        {new Date(order.deliveryDate).toLocaleDateString("az-AZ")}{" "}
+                        {formatDate(order.deliveryDate)}{" "}
                         {order.deliveryTime}
                       </td>
                       <td className="px-4 py-3 text-sm font-medium text-space-text-primary">

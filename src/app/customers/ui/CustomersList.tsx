@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { formatDate } from "@/lib/formatDate";
 import Link from "next/link";
 import Input from "@/app/ui/Input";
 import Badge from "@/app/ui/Badge";
@@ -107,7 +108,7 @@ export default function CustomersList() {
                     </Link>
                     {customer.birthday && (
                       <div className="text-xs text-space-text-secondary mt-0.5">
-                        🎂 {new Date(customer.birthday).toLocaleDateString("az-AZ")}
+                        🎂 {formatDate(customer.birthday)}
                       </div>
                     )}
                   </td>
@@ -130,7 +131,7 @@ export default function CustomersList() {
                     </Badge>
                   </td>
                   <td className="px-4 py-3 text-sm text-space-text-secondary">
-                    {new Date(customer.createdAt).toLocaleDateString("az-AZ")}
+                    {formatDate(customer.createdAt)}
                   </td>
                   <td className="px-4 py-3 text-right">
                     <Link
