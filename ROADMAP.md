@@ -18,6 +18,7 @@ Backlog grouped by domain. Mark items `- [x]` when done.
 - [x] Replace `(session.user as any)` casts with typed NextAuth session augmentation
 - [x] Share the role check between `orders` and `customers` routes (`src/lib/roles.ts`)
 - [x] Extract orders list filter into `src/lib/orderFilters.ts` with tests
+- [x] Parse and clamp `page`/`limit` query params in the customers API (`src/lib/pagination.ts`)
 
 ## D. Performance and polish
 - [x] Lazy-load the image upload component

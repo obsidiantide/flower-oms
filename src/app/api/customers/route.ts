@@ -4,6 +4,7 @@ import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { createCustomerSchema } from "@/lib/schemas";
 import { hasRole } from "@/lib/roles";
+import { parsePagination } from "@/lib/pagination";
 
 // GET - список всех клиентов
 export async function GET(req: NextRequest) {
@@ -20,9 +21,7 @@ export async function GET(req: NextRequest) {
   try {
     const { searchParams } = new URL(req.url);
     const search = searchParams.get("search") || "";
-    const page = parseInt(searchParams.get("page") || "1");
-    const limit = parseInt(searchParams.get("limit") || "50");
-    const skip = (page - 1) * limit;
+    const { page, limit, skip } = parsePagination(searchParams);
 
     const where = search
       ? {
