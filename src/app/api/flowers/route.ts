@@ -3,6 +3,7 @@ import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { z } from "zod";
+import { parsePagination } from "@/lib/pagination";
 
 const createSchema = z.object({
   name: z.string().min(1),
@@ -12,9 +13,16 @@ const createSchema = z.object({
   isActive: z.boolean().optional().default(true),
 });
 
-export async function GET() {
-  const flowers = await prisma.flower.findMany({ orderBy: { name: "asc" } });
-  return NextResponse.json({ flowers });
+export async function GET(req: NextRequest) {
+  const { page, limit, skip } = parsePagination(new URL(req.url).searchParams, 100, 200);
+  const [flowers, total] = await Promise.all([
+    prisma.flower.findMany({ orderBy: { name: "asc" }, skip, take: limit }),
+    prisma.flower.count(),
+  ]);
+  return NextResponse.json({
+    flowers,
+    pagination: { page, limit, total, totalPages: Math.ceil(total / limit) },
+  });
 }
 
 export async function POST(req: NextRequest) {
