@@ -23,4 +23,5 @@ Backlog grouped by domain. Mark items `- [x]` when done.
 ## D. Performance and polish
 - [x] Lazy-load the image upload component
 - [x] Paginate the orders list
+- [x] Paginate the flowers list API (`page`/`limit`, capped)
 - [ ] Dark theme pass for admin pages
