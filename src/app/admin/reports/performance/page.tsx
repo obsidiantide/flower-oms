@@ -4,16 +4,7 @@ import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import Input from "@/app/ui/Input";
 import Button from "@/app/ui/Button";
-
-function parseRange(params: Promise<{ start?: string; end?: string }>) {
-  return params.then((p) => {
-    const end = p.end ? new Date(p.end) : new Date();
-    const start = p.start ? new Date(p.start) : new Date(end.getTime() - 29 * 24 * 3600 * 1000);
-    start.setHours(0, 0, 0, 0);
-    end.setHours(23, 59, 59, 999);
-    return { start, end };
-  });
-}
+import { resolveReportRange } from "@/lib/reportRange";
 
 export default async function PerformanceReport({
   searchParams,
@@ -25,7 +16,7 @@ export default async function PerformanceReport({
   const role = session.user.role;
   if (role !== "ADMIN") redirect("/dashboard");
 
-  const { start, end } = await parseRange(searchParams);
+  const { start, end } = await searchParams.then((p) => resolveReportRange(p.start, p.end));
 
   // Find ORDER_READY events in range to determine prepared orders and by whom
   const readyEvents = await prisma.orderEvent.findMany({

@@ -4,17 +4,8 @@ import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import Input from "@/app/ui/Input";
 import Button from "@/app/ui/Button";
+import { resolveReportRange } from "@/lib/reportRange";
 import { summarizeSales } from "@/lib/salesSummary";
-
-function parseRange(params: Promise<{ start?: string; end?: string }>) {
-  return params.then((p) => {
-    const end = p.end ? new Date(p.end) : new Date();
-    const start = p.start ? new Date(p.start) : new Date(end.getTime() - 29 * 24 * 3600 * 1000);
-    start.setHours(0, 0, 0, 0);
-    end.setHours(23, 59, 59, 999);
-    return { start, end };
-  });
-}
 
 export default async function SalesReport({
   searchParams,
@@ -26,7 +17,7 @@ export default async function SalesReport({
   const role = session.user.role;
   if (role !== "ADMIN") redirect("/dashboard");
 
-  const { start, end } = await parseRange(searchParams);
+  const { start, end } = await searchParams.then((p) => resolveReportRange(p.start, p.end));
 
   const orders = await prisma.order.findMany({
     where: {

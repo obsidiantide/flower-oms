@@ -24,4 +24,6 @@ Backlog grouped by domain. Mark items `- [x]` when done.
 - [x] Lazy-load the image upload component
 - [x] Paginate the orders list
 - [x] Paginate the flowers list API (`page`/`limit`, capped)
+- [x] Share report date range parsing between sales and performance reports (`src/lib/reportRange.ts`)
+- [x] Extract sales summary aggregation (`src/lib/salesSummary.ts`)
 - [ ] Dark theme pass for admin pages
