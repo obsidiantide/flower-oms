@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import Input from "@/app/ui/Input";
 import Button from "@/app/ui/Button";
+import { summarizeSales } from "@/lib/salesSummary";
 
 function parseRange(params: Promise<{ start?: string; end?: string }>) {
   return params.then((p) => {
@@ -35,23 +36,7 @@ export default async function SalesReport({
     select: { id: true, orderType: true, amount: true, deliveryDate: true, status: true },
   });
 
-  const totalOrders = orders.length;
-  const pickupCount = orders.filter((o) => o.orderType === "PICKUP").length;
-  const deliveryCount = orders.filter((o) => o.orderType === "DELIVERY").length;
-  const totalAmount = orders.reduce((sum, o) => sum + Number((o as any).amount ?? 0), 0);
-
-  // Group by date for a simple daily breakdown
-  const byDate = new Map<string, { count: number; amount: number }>();
-  for (const o of orders) {
-    const key = o.deliveryDate.toISOString().slice(0, 10);
-    const entry = byDate.get(key) || { count: 0, amount: 0 };
-    entry.count += 1;
-    entry.amount += Number((o as any).amount ?? 0);
-    byDate.set(key, entry);
-  }
-  const daily = Array.from(byDate.entries())
-    .map(([date, v]) => ({ date, ...v }))
-    .sort((a, b) => (a.date < b.date ? -1 : 1));
+  const { totalOrders, pickupCount, deliveryCount, totalAmount, daily } = summarizeSales(orders);
 
   return (
     <div className="min-h-screen bg-cosmic-gradient py-8">
